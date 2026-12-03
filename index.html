@@ -46,6 +46,14 @@ h2 { margin: 18px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .08em;
 .x { font-size: clamp(26px, 2.6vw, 34px); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .what b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 .what span { display: block; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.more { margin: 0; }
+.more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; font-size: 15px; font-weight: 500; color: var(--blue); }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "+"; font-weight: 400; }
+.more[open] summary::after { content: "–"; }
+.more[open] summary { margin-bottom: 4px; }
+.more .results li:first-child { border-top: 1px solid var(--hair); }
+.results + .more .results { margin-top: 0; }
 .note { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); max-width: 46em; }
 .soon { margin: clamp(48px, 6vw, 80px) 0 0; font-size: clamp(28px, 3.3vw, 46px); font-weight: 500; letter-spacing: -.022em; }
 .soon span { color: var(--blue); }
@@ -95,12 +103,21 @@ footer { margin-top: 64px; font-size: 14px; color: var(--muted); }
       <li><span class="x">~6×</span><span class="what"><b><a href="https://github.com/moonshine-ai/moonshine">Moonshine</a> · speech to text</b><span>Transcripts checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">Chrome · Edge</span></span></li>
       <li><span class="x">4.3×</span><span class="what"><b><a href="https://github.com/pdfminer/pdfminer.six">pdfminer.six</a> · text out of PDFs</b><span>Identical text.</span></span><span class="tags"><span class="tag z">Library</span><span class="tag">CPU</span></span></li>
       <li><span class="x">~4×</span><span class="what"><b><a href="https://github.com/rhasspy/piper">Piper</a> · lightweight voices</b><span>Audio checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">Browser</span></span></li>
-      <li><span class="x">~3.8×</span><span class="what"><b><a href="https://huggingface.co/mixedbread-ai/mxbai-rerank-xsmall-v1">mxbai rerank</a> · ranking search results</b><span>Scores checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">Chrome · Edge</span></span></li>
-      <li><span class="x">2.6×</span><span class="what"><b><a href="https://github.com/m-bain/whisperX">whisperX</a> · transcription with speakers</b><span>Same transcript, timestamps and speaker labels.</span></span><span class="tags"><span class="tag z">Pre · Model · Post</span><span class="tag">NVIDIA</span></span></li>
-      <li><span class="x">~2.5×</span><span class="what"><b><a href="https://github.com/huggingface/sentence-transformers">sentence-transformers</a> · text embeddings (MiniLM, bge)</b><span>Against fastembed with TensorRT. Embeddings checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">NVIDIA</span></span></li>
-      <li><span class="x">~2.5×</span><span class="what"><b><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> · transcription</b><span>Transcripts checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">NVIDIA</span></span></li>
-      <li><span class="x">~2.5×</span><span class="what"><b><a href="https://github.com/scikit-learn/scikit-learn">scikit-learn</a> · text vectorizers</b><span>Identical output.</span></span><span class="tags"><span class="tag z">Library</span><span class="tag">CPU</span></span></li>
     </ul>
+    <details class="more">
+      <summary>9 more results</summary>
+      <ul class="results">
+        <li><span class="x">~3.8×</span><span class="what"><b><a href="https://huggingface.co/mixedbread-ai/mxbai-rerank-xsmall-v1">mxbai rerank</a> · ranking search results</b><span>Scores checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">Chrome · Edge</span></span></li>
+        <li><span class="x">2.6×</span><span class="what"><b><a href="https://github.com/m-bain/whisperX">whisperX</a> · transcription with speakers</b><span>Same transcript, timestamps and speaker labels.</span></span><span class="tags"><span class="tag z">Pre · Model · Post</span><span class="tag">NVIDIA</span></span></li>
+        <li><span class="x">~2.5×</span><span class="what"><b><a href="https://github.com/huggingface/sentence-transformers">sentence-transformers</a> · text embeddings (MiniLM, bge)</b><span>Against fastembed with TensorRT. Embeddings checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">NVIDIA</span></span></li>
+        <li><span class="x">~2.5×</span><span class="what"><b><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> · transcription</b><span>Transcripts checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">NVIDIA</span></span></li>
+        <li><span class="x">~2.5×</span><span class="what"><b><a href="https://github.com/scikit-learn/scikit-learn">scikit-learn</a> · text vectorizers</b><span>Identical output.</span></span><span class="tags"><span class="tag z">Library</span><span class="tag">CPU</span></span></li>
+        <li><span class="x">~2.3×</span><span class="what"><b><a href="https://github.com/huggingface/transformers.js">transformers.js</a> · text embeddings in the browser</b><span>Embeddings checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">Chrome · Edge</span></span></li>
+        <li><span class="x">~2×</span><span class="what"><b><a href="https://github.com/jsvine/pdfplumber">pdfplumber</a> · words and text out of PDFs</b><span>Identical output.</span></span><span class="tags"><span class="tag z">Library</span><span class="tag">CPU</span></span></li>
+        <li><span class="x">~2×</span><span class="what"><b><a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet</a> · speech to text</b><span>Transcripts checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">Chrome · Edge</span></span></li>
+        <li><span class="x">~2×</span><span class="what"><b><a href="https://huggingface.co/microsoft/Florence-2-base">Florence-2</a> · captions and object detection</b><span>Outputs checked against the original.</span></span><span class="tags"><span class="tag z">Model</span><span class="tag">Chrome · Edge</span></span></li>
+      </ul>
+    </details>
     <p class="note">Preliminary internal measurements. Before release, every number is re-run independently against the fastest setting of each original.</p>
 
     <p class="soon">Release <span>soon.</span></p>
